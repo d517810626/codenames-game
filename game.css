@@ -1,0 +1,429 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+    background: #e0e0e0;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #333;
+    font-size: 2.5em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    margin-bottom: 10px;
+}
+
+.game-info {
+    color: #333;
+    font-size: 1.1em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.turn-info {
+    font-weight: bold;
+    padding: 5px 15px;
+    background-color: white;
+    border: 2px solid #ddd;
+    border-radius: 20px;
+    color: #333;
+}
+
+.btn-restart {
+    padding: 8px 20px;
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-restart:hover {
+    background-color: #27ae60;
+    transform: scale(1.05);
+}
+
+.game-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.left-panel, .right-panel {
+    flex: 1;
+}
+
+.game-board, .color-board, .captain-controls, .member-controls, .hint-history, .chat-section {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    margin-bottom: 20px;
+}
+
+.color-board-header {
+    margin-bottom: 15px;
+}
+
+.current-hint-display {
+    text-align: center;
+    padding: 15px;
+    margin: 10px 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.current-hint-display.empty {
+    background: #f0f0f0;
+    color: #999;
+    font-size: 16px;
+}
+
+.current-operator {
+    text-align: center;
+    padding: 10px;
+    margin: 10px 0;
+    background-color: #fff3cd;
+    border: 2px solid #ffc107;
+    border-radius: 8px;
+    color: #856404;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+h2, h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.team-info {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.word-card, .color-card {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s;
+    padding: 10px;
+    text-align: center;
+    user-select: none;
+}
+
+.word-card {
+    background-color: #f0f0f0;
+    border: 2px solid #ddd;
+    cursor: pointer;
+}
+
+.word-card:hover:not(.revealed):not(.disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.word-card.revealed {
+    color: white;
+    border: 3px solid #333;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+.word-card.last-clicked {
+    animation: pulse 1s ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 20px 5px rgba(255, 215, 0, 0.8);
+        transform: scale(1.05);
+    }
+    50% {
+        box-shadow: 0 0 30px 10px rgba(255, 215, 0, 1);
+        transform: scale(1.08);
+    }
+}
+
+.word-card.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.color-card {
+    border: 2px solid #333;
+}
+
+.color-red {
+    background-color: #e74c3c;
+}
+
+.color-blue {
+    background-color: #3498db;
+}
+
+.color-yellow {
+    background-color: #f1c40f;
+}
+
+.color-black {
+    background-color: #2c3e50;
+}
+
+.hint-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.hint-input-group input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.hint-input-group input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.btn-submit-hint, .btn-end-turn, .btn-send {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-submit-hint {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.btn-submit-hint:hover {
+    background-color: #c0392b;
+}
+
+.btn-end-turn {
+    width: 100%;
+    background-color: #e67e22;
+    color: white;
+    font-size: 16px;
+}
+
+.btn-end-turn:hover {
+    background-color: #d35400;
+}
+
+.current-hint {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.hint-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.hint-item {
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    border-left: 4px solid;
+}
+
+.hint-item.red {
+    border-left-color: #e74c3c;
+}
+
+.hint-item.blue {
+    border-left-color: #3498db;
+}
+
+.hint-team {
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.hint-content {
+    font-size: 16px;
+}
+
+.chat-messages {
+    height: 150px;
+    overflow-y: auto;
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.chat-message {
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background-color: white;
+}
+
+.chat-message .sender {
+    font-weight: bold;
+    color: #667eea;
+    margin-right: 5px;
+}
+
+.chat-message .time {
+    font-size: 11px;
+    color: #999;
+    margin-left: 5px;
+}
+
+.chat-input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input-group input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+}
+
+.btn-send {
+    background-color: #667eea;
+    color: white;
+}
+
+.btn-send:hover {
+    background-color: #5568d3;
+}
+
+.challenge-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 500px;
+    text-align: center;
+}
+
+.modal-content h2 {
+    color: #e74c3c;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.challenge-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.challenge-card {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 3px solid #333;
+    font-weight: bold;
+    color: white;
+    transition: all 0.3s;
+}
+
+.challenge-card:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 1200px) {
+    .game-container {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .grid {
+        gap: 5px;
+    }
+    
+    .word-card, .color-card {
+        font-size: 12px;
+        padding: 5px;
+    }
+    
+    h1 {
+        font-size: 1.8em;
+    }
+    
+    .game-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

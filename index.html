@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPT颜色搭配 - 登录</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="socket-client.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 PPT颜色搭配</h1>
+        
+        <div class="login-section">
+            <div class="input-group">
+                <input type="text" id="username" placeholder="输入你的用户名" maxlength="12">
+                <input type="text" id="roomId" placeholder="房间ID（留空自动创建）" maxlength="6">
+                <button id="joinBtn" class="btn-primary">加入游戏</button>
+            </div>
+        </div>
+
+        <div class="room-section" style="display: none;">
+            <div class="room-header">
+                <h2>房间: <span id="currentRoomId"></span></h2>
+                <button id="copyRoomBtn" class="btn-copy">复制房间ID</button>
+            </div>
+
+            <div class="teams-container">
+                <div class="team red-team">
+                    <h3>🚩 红队</h3>
+                    <div id="redTeamPlayers" class="player-list"></div>
+                    <button class="btn-join-team" data-team="red">加入红队</button>
+                </div>
+
+                <div class="team blue-team">
+                    <h3>🚩 蓝队</h3>
+                    <div id="blueTeamPlayers" class="player-list"></div>
+                    <button class="btn-join-team" data-team="blue">加入蓝队</button>
+                </div>
+                
+                <div class="team spectator-team">
+                    <h3>👁️ 观战席</h3>
+                    <div id="spectatorPlayers" class="player-list"></div>
+                    <button class="btn-join-team" data-team="spectator">观战</button>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <button id="readyBtn" class="btn-ready">准备</button>
+                <button id="startGameBtn" class="btn-start">开始游戏</button>
+            </div>
+
+            <div class="chat-section">
+                <h3>💬 聊天</h3>
+                <div id="chatMessages" class="chat-messages"></div>
+                <div class="chat-input-group">
+                    <input type="text" id="chatInput" placeholder="输入消息..." maxlength="100">
+                    <button id="sendChatBtn" class="btn-send">发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="index-socket.js"></script>
+</body>
+</html>

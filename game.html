@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPT颜色搭配</title>
+    <link rel="stylesheet" href="game.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="socket-client.js"></script>
+    <script src="wordBank.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="game-header">
+            <h1>PPT颜色搭配</h1>
+            <div class="game-info">
+                <span id="playerInfo"></span>
+                <span id="turnInfo" class="turn-info"></span>
+                <button id="restartBtn" class="btn-restart">重新开始</button>
+            </div>
+        </div>
+        
+        <div class="game-container">
+            <div class="left-panel">
+                <div class="game-board">
+                    <h2>词语牌</h2>
+                    <div id="wordGrid" class="grid"></div>
+                </div>
+                
+                <div class="captain-controls" id="captainControls" style="display: none;">
+                    <h3>队长提示</h3>
+                    <div class="hint-input-group">
+                        <input type="text" id="hintWord" placeholder="提示词" maxlength="10">
+                        <input type="number" id="hintCount" placeholder="数量" min="1" max="9" value="1">
+                        <button id="submitHintBtn" class="btn-submit-hint">提交提示</button>
+                    </div>
+                </div>
+                
+                <div class="member-controls" id="memberControls" style="display: none;">
+                    <button id="endTurnBtn" class="btn-end-turn">结束猜词</button>
+                    <div class="current-hint">
+                        <strong>当前提示：</strong>
+                        <span id="currentHint">等待队长提示...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <div class="color-board">
+                    <div class="color-board-header">
+                        <h2>颜色牌 <span id="teamInfo" class="team-info"></span></h2>
+                        <div id="currentHintDisplay" class="current-hint-display"></div>
+                        <div id="currentOperator" class="current-operator"></div>
+                    </div>
+                    <div id="colorGrid" class="grid"></div>
+                </div>
+                
+                <div class="hint-history">
+                    <h3>📝 提示历史</h3>
+                    <div id="hintHistoryList" class="hint-list"></div>
+                </div>
+                
+                <div class="chat-section">
+                    <h3>💬 聊天</h3>
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <div class="chat-input-group">
+                        <input type="text" id="chatInput" placeholder="输入消息..." maxlength="100">
+                        <button id="sendChatBtn" class="btn-send">发送</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="challenge-modal" id="challengeModal" style="display: none;">
+            <div class="modal-content">
+                <h2>⚠️ 提示词违规</h2>
+                <p>对方队长的提示词 "<span id="violationWord"></span>" 与词语牌中的字重复！</p>
+                <p>请选择一张你方颜色的牌翻开：</p>
+                <div id="challengeCards" class="challenge-cards"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game-socket.js"></script>
+</body>
+</html>

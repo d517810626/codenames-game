@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诊断页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .status {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .warning { background: #fff3cd; color: #856404; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+        }
+        button:hover { background: #0056b3; }
+        pre {
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 猜词游戏诊断工具</h1>
+    
+    <div id="results"></div>
+    
+    <h2>测试选项</h2>
+    <button onclick="testLocalStorage()">测试 localStorage</button>
+    <button onclick="testSocketIO()">测试 Socket.io 连接</button>
+    <button onclick="testScripts()">测试脚本加载</button>
+    <button onclick="window.location.href='test-local.html'">打开本地测试版</button>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const results = document.getElementById('results');
+        
+        function addResult(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.innerHTML = message;
+            results.appendChild(div);
+        }
+        
+        function testLocalStorage() {
+            results.innerHTML = '';
+            addResult('🔍 测试 localStorage...', 'info');
+            
+            try {
+                localStorage.setItem('test', 'value');
+                const value = localStorage.getItem('test');
+                localStorage.removeItem('test');
+                
+                if (value === 'value') {
+                    addResult('✅ localStorage 工作正常', 'success');
+                    addResult('💡 可以使用本地测试版：<a href="test-local.html">test-local.html</a>', 'info');
+                } else {
+                    addResult('❌ localStorage 读取失败', 'error');
+                }
+            } catch (e) {
+                addResult('❌ localStorage 不可用: ' + e.message, 'error');
+            }
+        }
+        
+        function testSocketIO() {
+            results.innerHTML = '';
+            addResult('🔍 测试 Socket.io 连接...', 'info');
+            
+            if (typeof io === 'undefined') {
+                addResult('❌ Socket.io 未加载', 'error');
+                addResult('⚠️ 请确保服务器已启动：npm start', 'warning');
+                return;
+            }
+            
+            addResult('✅ Socket.io 库已加载', 'success');
+            
+            try {
+                const socket = io('http://localhost:3000', {
+                    timeout: 5000
+                });
+                
+                socket.on('connect', () => {
+                    addResult('✅ 成功连接到服务器！', 'success');
+                    addResult('💡 可以使用在线版：<a href="index.html">index.html</a>', 'info');
+                    socket.disconnect();
+                });
+                
+                socket.on('connect_error', (error) => {
+                    addResult('❌ 连接失败: ' + error.message, 'error');
+                    addResult('⚠️ 请检查：', 'warning');
+                    addResult('1. 服务器是否已启动（运行 npm start）', 'warning');
+                    addResult('2. 端口 3000 是否被占用', 'warning');
+                    addResult('3. 防火墙是否阻止连接', 'warning');
+                    addResult('💡 或使用本地测试版：<a href="test-local.html">test-local.html</a>', 'info');
+                });
+                
+                setTimeout(() => {
+                    if (!socket.connected) {
+                        addResult('⏱️ 连接超时（5秒）', 'warning');
+                        addResult('💡 使用本地测试版：<a href="test-local.html">test-local.html</a>', 'info');
+                    }
+                }, 5000);
+                
+            } catch (e) {
+                addResult('❌ Socket.io 错误: ' + e.message, 'error');
+            }
+        }
+        
+        function testScripts() {
+            results.innerHTML = '';
+            addResult('🔍 检查脚本文件...', 'info');
+            
+            const scripts = [
+                'socket-client.js',
+                'index.js',
+                'index-socket.js',
+                'game.js',
+                'game-socket.js'
+            ];
+            
+            scripts.forEach(script => {
+                fetch(script)
+                    .then(response => {
+                        if (response.ok) {
+                            addResult(`✅ ${script} 存在`, 'success');
+                        } else {
+                            addResult(`❌ ${script} 不存在 (${response.status})`, 'error');
+                        }
+                    })
+                    .catch(error => {
+                        addResult(`❌ ${script} 加载失败: ${error.message}`, 'error');
+                    });
+            });
+        }
+        
+        // 自动运行基本检查
+        window.onload = () => {
+            addResult('🎮 猜词游戏诊断工具', 'info');
+            addResult('点击上方按钮进行测试', 'info');
+            
+            // 检查当前环境
+            if (window.location.protocol === 'file:') {
+                addResult('⚠️ 检测到 file:// 协议', 'warning');
+                addResult('💡 建议使用 HTTP 服务器运行（npm start）', 'warning');
+            }
+        };
+    </script>
+</body>
+</html>
